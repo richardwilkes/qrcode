@@ -1,2 +1,2 @@
-# arcade
+# qrcode
 QR Code Generation

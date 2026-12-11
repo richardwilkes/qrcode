@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/richardwilkes/toolbox/v2/xflag"
-	"github.com/richardwilkes/toolbox/v2/xos"
+	"github.com/richardwilkes/toolbox/v3/xflag"
+	"github.com/richardwilkes/toolbox/v3/xos"
 	"rsc.io/qr"
 )
 
@@ -21,7 +21,7 @@ func main() {
 	text := flag.String("text", "", "The text to encode in the QR code")
 	outputFile := flag.String("output", "qr_code.png", "The output file for the QR code image; an extension of '.png' will be added automatically if not present")
 	xflag.AddVersionFlags()
-	xflag.Parse()
+	xos.ExitIfErr(xflag.Parse())
 	if *text == "" {
 		xos.ExitWithMsg("Error: The -text flag is required.")
 	}
